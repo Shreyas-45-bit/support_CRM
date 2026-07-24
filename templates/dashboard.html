@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Support CRM{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>📊 CRM Dashboard</h2>
+    <a href="{% url 'create_ticket' %}" class="btn btn-primary">➕ Create New Ticket</a>
+</div>
+
+<div class="row">
+    <!-- Total Tickets -->
+    <div class="col-md-3 mb-4">
+        <div class="card shadow-sm border-0 border-start border-primary border-4 h-100">
+            <div class="card-body">
+                <div class="text-muted text-uppercase fw-bold small mb-1">Total Tickets</div>
+                <div class="fs-2 fw-bold text-dark">{{ total }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Open Tickets -->
+    <div class="col-md-3 mb-4">
+        <div class="card shadow-sm border-0 border-start border-success border-4 h-100">
+            <div class="card-body">
+                <div class="text-success text-uppercase fw-bold small mb-1">Open Tickets</div>
+                <div class="fs-2 fw-bold text-dark">{{ open }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- In Progress Tickets -->
+    <div class="col-md-3 mb-4">
+        <div class="card shadow-sm border-0 border-start border-warning border-4 h-100">
+            <div class="card-body">
+                <div class="text-warning text-uppercase fw-bold small mb-1">In Progress</div>
+                <div class="fs-2 fw-bold text-dark">{{ in_progress }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Closed Tickets -->
+    <div class="col-md-3 mb-4">
+        <div class="card shadow-sm border-0 border-start border-secondary border-4 h-100">
+            <div class="card-body">
+                <div class="text-secondary text-uppercase fw-bold small mb-1">Closed Tickets</div>
+                <div class="fs-2 fw-bold text-dark">{{ closed }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Links -->
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <a href="{% url 'ticket_list' %}?status=Open" class="btn btn-outline-success me-2 mb-2">View Open Tickets</a>
+                <a href="{% url 'ticket_list' %}" class="btn btn-outline-primary mb-2">View All Tickets</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
